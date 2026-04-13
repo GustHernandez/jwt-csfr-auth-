@@ -207,3 +207,27 @@ export { miFuncion };
 ## Licencia
 
 MIT
+
+## Estructura 
+El proyecto esta dividido en dos ramas principales: 
+- main: contiene el backend
+- frontend: contiene el frontend 
+
+## Requisitos
+- Node.js
+- npm 
+
+## Instalación y ejecución
+git clone https://github.com/GustHernandez/jwt-csfr-auth.git
+
+## Utilizar Backend 
+1. cd backend 
+2. npm install
+3. npm run dev
+
+## Utilizar frontend 
+1. cd frontend
+2. npm install
+3. npm run dev 
+
+Es necesario ejecutar backend y frontend simultaneamente para que la aplicación se pueda ejecutar correctamente. 
