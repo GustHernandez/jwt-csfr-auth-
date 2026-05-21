@@ -1,39 +1,22 @@
-const API_URL = "http://localhost:3003/api";
+import axios from 'axios';
 
-let csrfToken = null;
+const api = axios.create({
+  baseURL: 'https://localhost:3000/api',
+  withCredentials: true // Clave para que viajen las cookies del JWT
+});
 
-// LOGIN
-export const login = async (email, password) => {
-  const res = await fetch(`${API_URL}/auth/login`, {
-    method: "POST",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": "mi_api_key_secreta_12345"
-    },
-    body: JSON.stringify({ email, password })
-  });
-
-  const data = await res.json();
-  console.log("LOGIN:", data);
-
-  csrfToken = data.csrfToken;
-
-  return data;
+// LOGIN OAUTH GOOGLE
+export const loginConGoogle = () => {
+  window.location.href = "https://localhost:3000/api/auth/google/login";
 };
 
-// TAREAS
-export const getTareas = async () => {
-  const res = await fetch(`${API_URL}/tareas`, {
-    method: "GET",
-    credentials: "include",
-    headers: {
-      "x-csrf-token": csrfToken
-    }
-  });
-
-  const data = await res.json();
-  console.log("TAREAS:", data);
-
-  return data;
+// 🌟 NUEVO: LOGIN LOCAL (Para la Meta 4.2)
+export const loginLocal = async (email, password) => {
+  const res = await api.post('/auth/login', { email, password });
+  return res.data;
 };
+
+// TAREAS CRUD
+export const getTareas = () => api.get('/tareas').then(res => res.data);
+export const crearTarea = (data) => api.post('/tareas', data).then(res => res.data);
+export const eliminarTarea = (id) => api.delete(`/tareas/${id}`);
